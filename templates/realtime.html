@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live License Plate Detection</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      h1 { color: #174a6f; }
+      img { width: 100%; max-width: 720px; border: 1px solid #ddd; }
+      a { color: #174a6f; }
+    </style>
+  </head>
+  <body>
+    <h1>Live License Plate Detection</h1>
+    <p>This stream uses your webcam and the trained <code>best.pt</code> model.</p>
+    <img src="{{ url_for('video_feed') }}" alt="Live video feed" />
+    <p><a href="{{ url_for('index') }}">Back to upload page</a></p>
+  </body>
+</html>

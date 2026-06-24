@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>License Plate Detector</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      h1, h2 { color: #174a6f; }
+      section { margin-bottom: 2rem; }
+      input[type=file] { margin-bottom: 1rem; }
+      button { padding: 0.6rem 1rem; font-size: 1rem; }
+      a.button { display: inline-block; padding: 0.6rem 1rem; background:#174a6f; color:#fff; text-decoration:none; border-radius:4px; }
+    </style>
+  </head>
+  <body>
+    <h1>License Plate Detector</h1>
+    <section>
+      <h2>Upload an image</h2>
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required />
+        <br />
+        <button type="submit">Detect License Plates</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Live webcam detection</h2>
+      <p>Use your webcam to detect license plates in real time.</p>
+      <a class="button" href="{{ url_for('realtime') }}">Start live detection</a>
+    </section>
+  </body>
+</html>

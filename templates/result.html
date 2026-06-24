@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detection Result</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      h1, h2 { color: #174a6f; }
+      img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+      a { color: #174a6f; }
+      ul { list-style-type: none; padding: 0; }
+      li { margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Detection Result</h1>
+    <section>
+      <img src="data:image/jpeg;base64,{{ image_data }}" alt="Detection result" />
+    </section>
+    <section>
+      <h2>Detected objects</h2>
+      {% if detections %}
+      <ul>
+        {% for det in detections %}
+        <li><strong>{{ det.label }}</strong> — Confidence: {{ det.confidence }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No license plate detections were found.</p>
+      {% endif %}
+    </section>
+    <p><a href="{{ url_for('index') }}">Back to upload</a></p>
+  </body>
+</html>
